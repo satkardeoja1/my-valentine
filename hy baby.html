@@ -1,0 +1,234 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>💘 Our Valentine</title>
+
+<style>
+:root {
+  --pink: #ff4d6d;
+  --bg: #B497BD;
+  --card: #FFF6B3;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  height: 100vh;
+  font-family: 'Segoe UI', sans-serif;
+  background: var(--bg);
+  overflow: hidden;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  position: relative;
+}
+
+/* FLOATING BACKGROUND OBJECTS */
+.floating-object {
+  position: absolute;
+  bottom: -60px;
+  pointer-events: none;
+  z-index: 0; /* behind everything */
+  animation: floatUp linear forwards;
+}
+
+@keyframes floatUp {
+  from {
+    transform: translateY(0) scale(0.6);
+    opacity: 0;
+  }
+  20% { opacity: 1; }
+  to {
+    transform: translateY(-120vh) scale(1);
+    opacity: 0;
+  }
+}
+
+/* SIDE PHOTOS */
+.side-photos {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  display: none;
+}
+
+.side-photo {
+  position: absolute;
+  width: 290px;
+  height: 290px;
+  object-fit: cover;
+  border-radius: 22px;
+  box-shadow: 0 12px 35px rgba(0,0,0,0.3);
+}
+
+#left-top { left: 40px; top: 80px; transform: rotate(-6deg); }
+#left-bottom { left: 70px; bottom: 80px; transform: rotate(6deg); }
+#right-top { right: 40px; top: 80px; transform: rotate(6deg); }
+#right-bottom { right: 70px; bottom: 80px; transform: rotate(-6deg); }
+
+/* CENTER CARD */
+.screen {
+  background: var(--card);
+  padding: 55px;
+  border-radius: 30px;
+  width: 580px;
+  min-height: 430px;
+  max-width: 94%;
+  text-align: center;
+  box-shadow: 0 30px 60px rgba(0,0,0,0.25);
+  animation: fadeIn 0.8s ease;
+  z-index: 3;
+  position: relative;
+  overflow: hidden;
+}
+
+h1 { color: var(--pink); }
+p { font-size: 18px; }
+
+.buttons {
+  margin-top: 60px;
+  display: flex;
+  justify-content: center;
+  gap: 20px;
+  position: relative;
+}
+
+button {
+  padding: 14px 28px;
+  font-size: 16px;
+  border-radius: 30px;
+  border: none;
+  cursor: pointer;
+}
+
+#yesBtn { background: var(--pink); color: white; }
+#noBtn { background: #ddd; position: absolute; }
+
+.hidden { display: none; }
+
+/* GIFS INSIDE CARD */
+.no-gif {
+  position: absolute;
+  width: 190px;
+  height: 190px;
+  pointer-events: none;
+  z-index: 5;
+  animation: gifFloat 3s ease forwards;
+}
+
+@keyframes gifFloat {
+  from { transform: translateY(40px); opacity:1; }
+  to { transform: translateY(-200px); opacity:0; }
+}
+
+@keyframes fadeIn {
+  from { opacity:0; transform: translateY(10px); }
+  to { opacity:1; transform: translateY(0); }
+}
+</style>
+</head>
+
+<body>
+
+<!-- SIDE PHOTOS -->
+<div class="side-photos" id="sidePhotos">
+  <img src="images/photo.jpeg" class="side-photo" id="left-top">
+  <img src="images/photo2.jpeg" class="side-photo" id="left-bottom">
+  <img src="images/photo3.jpeg" class="side-photo" id="right-top">
+  <img src="images/photo4.jpeg" class="side-photo" id="right-bottom">
+</div>
+
+<!-- SCREEN 1 -->
+<div class="screen" id="intro">
+  <h1>Hiiii babyyyyy 💖</h1>
+  <p>I am soooo sorry malai eti dherai time laagyo yo milauna lai, naya try garchu bhanda kheri najaanera dherai time laagyo malai 😭</p>
+  <p> I hope you will forgive me for the delay😞</p>
+  <button id="startBtn">Continue →</button>
+</div>
+
+<!-- SCREEN 2 -->
+<div class="screen hidden" id="question">
+  <h1>Will you be my Valentine,babyyy ?</h1>
+
+  <div class="buttons">
+    <button id="yesBtn">Yes ❤️</button>
+    <button id="noBtn">No 💔</button>
+  </div>
+</div>
+
+<!-- SCREEN 3 -->
+<div class="screen hidden" id="success">
+  <h1>AESSSSS!!! 🥰</h1>
+  <p>Malai thaha thiyo timle Yes nai bhanchau 😚😂🫶</p>
+  <p>जी छन्त मतीना यजु ❤️</p>
+  <p>love youuuu dheraiiiii dheraiiiiiii❤️🫶</p>
+</div>
+
+<script>
+const intro = document.getElementById('intro');
+const question = document.getElementById('question');
+const success = document.getElementById('success');
+const sidePhotos = document.getElementById('sidePhotos');
+
+const startBtn = document.getElementById('startBtn');
+const yesBtn = document.getElementById('yesBtn');
+const noBtn = document.getElementById('noBtn');
+
+/* START SCREEN */
+startBtn.onclick = () => {
+  intro.classList.add('hidden');
+  question.classList.remove('hidden');
+  sidePhotos.style.display = 'block';
+};
+
+/* YES BUTTON */
+yesBtn.onclick = () => {
+  question.classList.add('hidden');
+  success.classList.remove('hidden');
+};
+
+/* NO BUTTON GIF */
+noBtn.addEventListener('mouseenter', () => {
+  const gifs = [
+    'images/no.gif','images/no1.gif','images/no2.gif',
+    'images/no3.gif','images/no4.gif'
+  ];
+
+  const gif = document.createElement('img');
+  gif.src = gifs[Math.floor(Math.random()*gifs.length)];
+  gif.className = 'no-gif';
+
+  gif.style.left = Math.random() * (question.clientWidth - 190) + 'px';
+  gif.style.top = Math.random() * (question.clientHeight - 190) + 'px';
+
+  question.appendChild(gif);
+  setTimeout(() => gif.remove(), 3000);
+
+  noBtn.style.transform =
+    `translate(${Math.random()*180-90}px,${Math.random()*90-45}px)`;
+});
+
+/* FLOATING HEARTS, ROSES, TEDDIES */
+const floatItems = ['images/png.webp','images/png1.webp','images/png2.webp','images/png3.webp','images/png4.webp','images/png5.webp']
+
+setInterval(() => {
+  const item = document.createElement('img');
+  item.src = floatItems[Math.floor(Math.random()*floatItems.length)];
+  item.className = 'floating-object';
+
+  const size = 30 + Math.random() * 50;
+  item.style.width = size + 'px';
+  item.style.left = Math.random() * window.innerWidth + 'px';
+  item.style.animationDuration = 6 + Math.random() * 4 + 's';
+
+  document.body.appendChild(item);
+  setTimeout(() => item.remove(), 10000);
+}, 600);
+</script>
+
+</body>
+</html>
